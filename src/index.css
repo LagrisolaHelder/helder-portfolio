@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-accent hover:text-ink;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:border-accent hover:bg-accent/10;
+  }
+}
+
+/*
+ * Hero entrance — elements start hidden only while `.will-animate` is present
+ * (i.e. when the user has not requested reduced motion). Anime.js reveals them.
+ */
+.will-animate .hero-word,
+.will-animate .hero-eyebrow,
+.will-animate .hero-sub,
+.will-animate .hero-cta,
+.will-animate .hero-img {
+  opacity: 0;
+}
+
+.will-animate .hero-img {
+  transform: scale(0.96);
+}
